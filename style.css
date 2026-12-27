@@ -78,7 +78,8 @@ button:focus-visible {
   transition: opacity 0.32s var(--ease-out), transform 0.32s var(--ease-out);
 }
 
-.hud-hidden .hud-layer {
+.hud-hidden .hud-layer,
+body:has(#overlay:not(.hidden)) .hud-layer {
   opacity: 0 !important;
   pointer-events: none !important;
 }
@@ -852,7 +853,7 @@ body.touch-ui #touch-controls {
   }
 
   .edge-blur-top {
-    height: calc(max(12px, env(safe-area-inset-top)) + 128px);
+    height: calc(max(12px, env(safe-area-inset-top)) + 150px);
   }
 
   .edge-blur-bottom {
@@ -870,12 +871,118 @@ body.touch-ui #touch-controls {
     box-shadow: 0 8px 26px rgba(0, 0, 0, 0.3);
   }
 
+  /* Two-tier grid header: Row 1 = title/telemetry + utility icons; Row 2 = mode + avatar/quality pills */
   #topbar {
     top: max(10px, env(safe-area-inset-top));
-    left: 14px;
-    right: 14px;
-    gap: 10px;
+    left: 16px;
+    right: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    grid-template-areas:
+      "brand utils"
+      "mode  actions";
     align-items: center;
+    column-gap: 8px;
+    row-gap: 8px;
+  }
+
+  .topbar-left {
+    grid-area: brand;
+    min-width: 0;
+  }
+
+  .topbar-right {
+    display: contents;
+  }
+
+  .util-group {
+    grid-area: utils;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-self: end;
+    pointer-events: auto;
+  }
+
+  .mode-group,
+  .action-group {
+    pointer-events: auto;
+  }
+
+  .mode-group {
+    grid-area: mode;
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .mode-group .ghost-btn {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    color: rgba(255, 255, 255, 0.72);
+    white-space: nowrap;
+  }
+
+  .mode-group .ghost-btn.active {
+    background: rgba(255, 255, 255, 0.22);
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .mode-group .ghost-btn.active::after {
+    display: none;
+  }
+
+  .action-group {
+    grid-area: actions;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .action-group .ghost-btn {
+    height: 34px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .action-group .avatar-pill {
+    background: rgba(255, 227, 122, 0.14);
+    color: #ffe37a;
+    padding: 0 11px;
+    min-width: 0;
+    max-width: 136px;
+    overflow: hidden;
+  }
+
+  .action-group .avatar-pill span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .action-group .avatar-pill svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
   }
 
   .brand-title,
@@ -884,40 +991,43 @@ body.touch-ui #touch-controls {
   }
 
   .brand-line {
-    font-size: 14px;
-    gap: 6px;
+    font-size: 15px;
+    gap: 7px;
   }
 
   .zone-label {
     color: var(--ink);
     font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .telemetry-line {
-    padding-left: 12px;
+    padding-left: 13px;
     font-size: 10.5px;
-  }
-
-  .topbar-right {
-    gap: 9px;
-    padding-top: 0;
-  }
-
-  .nav-group {
-    gap: 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    gap: 5px;
   }
 
   .sky-group {
     display: none;
   }
 
-  .ghost-btn {
-    font-size: 12.5px;
-    height: 28px;
-  }
-
   .ghost-btn svg {
     display: none;
+  }
+
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    justify-content: center;
   }
 
   .icon-btn svg {
@@ -927,19 +1037,20 @@ body.touch-ui #touch-controls {
   }
 
   #landmark-bar {
-    left: 14px;
-    right: 14px;
-    top: calc(max(10px, env(safe-area-inset-top)) + 44px);
+    left: 16px;
+    right: 16px;
+    top: calc(max(10px, env(safe-area-inset-top)) + 90px);
     bottom: auto;
   }
 
   .landmark-scroll {
-    gap: 16px;
-    padding: 4px 16px 8px 0;
+    gap: 18px;
+    padding: 4px 20px 8px 0;
   }
 
   .lm-btn {
-    font-size: 12.5px;
+    font-size: 13px;
+    padding: 4px 0 6px;
   }
 
   .lm-btn .lm-key {
@@ -971,13 +1082,22 @@ body.touch-ui #touch-controls {
   }
 
   .toast-line {
-    top: calc(max(10px, env(safe-area-inset-top)) + 90px);
+    top: calc(max(10px, env(safe-area-inset-top)) + 132px);
     font-size: 12px;
   }
 
   .welcome-desc {
     font-size: 13.5px;
     margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  #telemetry > span:nth-child(3),
+  #telemetry > span:nth-child(4),
+  #telemetry > span:nth-child(5),
+  #telemetry > span:nth-child(6) {
+    display: none;
   }
 }
 
