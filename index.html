@@ -1,205 +1,73 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#0f1722" />
-  <title>数字香山 · 3D 校园漫游</title>
-  <link rel="stylesheet" href="./style.css?v=20261227e" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数字香山 · WolfCampus</title>
+<meta name="description" content="用三维模型记录北师大香山中学。了解数字香山项目，走进校园漫游，看看我们如何把照片里的校园带上网页。">
+<meta name="theme-color" content="#142938">
+<link rel="canonical" href="https://wolfcampus.github.io/">
+<meta property="og:title" content="数字香山 · WolfCampus">
+<meta property="og:description" content="北师大香山中学三维重建项目，在线探索熟悉的校园。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wolfcampus.github.io/">
+<meta property="og:image" content="https://wolfcampus.github.io/campus/plaza.jpg">
+<link rel="icon" href="/campus/mark.svg">
+<link rel="stylesheet" href="/campus/home.css">
+<script src="/campus/home.js" defer></script>
 </head>
 <body>
-  <div id="app">
-    <canvas id="viewport" aria-label="数字香山 3D 校园漫游画布"></canvas>
-
-    <!-- iOS 渐进式边缘高斯模糊 + 暗角渐影过渡层（顶部与底部，零生硬矩形边框） -->
-    <div id="edge-blur-top" class="edge-blur edge-blur-top hud-layer" aria-hidden="true">
-      <div class="blur-step s1"></div>
-      <div class="blur-step s2"></div>
-      <div class="blur-step s3"></div>
-      <div class="blur-step s4"></div>
-      <div class="edge-scrim top-scrim"></div>
-    </div>
-
-    <div id="edge-blur-bottom" class="edge-blur edge-blur-bottom hud-layer" aria-hidden="true">
-      <div class="blur-step s1"></div>
-      <div class="blur-step s2"></div>
-      <div class="blur-step s3"></div>
-      <div class="blur-step s4"></div>
-      <div class="edge-scrim bottom-scrim"></div>
-    </div>
-
-    <!-- 中心极简准星（仅桌面 PointerLock 态显现） -->
-    <div id="crosshair" aria-hidden="true"></div>
-
-    <!-- 顶部无框沉浸控制栏（直接浮于渐进高斯模糊与渐影之上） -->
-    <header id="topbar" class="hud-layer">
-      <div class="topbar-left">
-        <div class="title-stack">
-          <div class="brand-line">
-            <span class="brand-dot" aria-hidden="true"></span>
-            <span class="brand-title">数字香山</span>
-            <span class="brand-sep" aria-hidden="true">·</span>
-            <span id="zone-name" class="zone-label">全校总览</span>
-          </div>
-          <div id="telemetry" class="telemetry-line mono">
-            <span id="stat-fps">-- FPS</span>
-            <span class="t-sep">/</span>
-            <span id="stat-alt">0.0m</span>
-            <span class="t-sep">/</span>
-            <span id="stat-heading">西</span>
-            <span class="t-sep">/</span>
-            <span id="stat-eggs">彩蛋 0/6</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="topbar-right">
-        <div class="nav-group" role="group" aria-label="移动模式">
-          <button id="btn-mode-walk" class="ghost-btn active" type="button" title="步行模式 (F)">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="4.2" r="1.6"/><path d="M10 7.2v4.3m0-3.3l-2.6 2.1m2.6-2.1l2.7 1.7M10 11.5l-2.2 4.3m2.2-4.3l2.4 4.3"/></svg>
-            <span>漫步</span>
-          </button>
-          <button id="btn-mode-fly" class="ghost-btn" type="button" title="自由飞行 (F)">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 10.2l14.4-5.4-4.2 12.2-2.8-4.5-4.8-1.4 2.8-0.9z"/><path d="M10.2 12.5l7-7.7"/></svg>
-            <span>飞行</span>
-          </button>
-        </div>
-
-        <span class="nav-divider desktop-only" aria-hidden="true"></span>
-
-        <div class="nav-group sky-group" role="group" aria-label="光照时间">
-          <button class="ghost-btn active" data-sky="day" type="button">晴朗</button>
-          <button class="ghost-btn" data-sky="golden" type="button">暖阳</button>
-          <button class="ghost-btn" data-sky="dusk" type="button">黄昏</button>
-        </div>
-
-        <span class="nav-divider" aria-hidden="true"></span>
-
-        <div class="nav-group">
-          <button id="btn-avatar" class="ghost-btn avatar-pill" type="button" title="切换操控角色 (C)">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="6.5" r="3"/><path d="M4.2 16.5c.8-3 2.8-4.5 5.8-4.5s5 1.5 5.8 4.5"/></svg>
-            <span id="avatar-label">换角色</span>
-          </button>
-
-          <button id="btn-sky-cycle" class="ghost-btn icon-btn mobile-only" type="button" title="切换天光时间">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.6v1.8m0 11.2v1.8M2.6 10h1.8m11.2 0h1.8M4.8 4.8l1.3 1.3m7.8 7.8l1.3 1.3M15.2 4.8l-1.3 1.3m-7.8 7.8l-1.3 1.3"/></svg>
-          </button>
-
-          <button id="btn-quality" class="ghost-btn" type="button" title="切换画质与阴影">
-            <span id="quality-label">高清</span>
-          </button>
-
-          <button id="btn-map-toggle" class="ghost-btn icon-btn mobile-only" type="button" title="校园地图">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.2l4.7-1.7 4.6 1.7 4.7-1.7v11.3l-4.7 1.7-4.6-1.7L3 16.5V5.2z"/><path d="M7.7 3.5v11.3M12.3 5.2v11.3"/></svg>
-          </button>
-
-          <button id="btn-help" class="ghost-btn icon-btn" type="button" title="操作指南 (?)">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.2"/><path d="M8.1 7.8a2 2 0 1 1 2.9 1.8c-.7.4-1 .8-1 1.6v.4"/><circle cx="10" cy="14.2" r=".7" fill="currentColor" stroke="none"/></svg>
-          </button>
-
-          <button id="btn-hide-hud" class="ghost-btn icon-btn desktop-only" type="button" title="纯净视角 (H)">
-            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 10s2.8-4.8 7.5-4.8 7.5 4.8 7.5 4.8-2.8 4.8-7.5 4.8S2.5 10 2.5 10z"/><circle cx="10" cy="10" r="2.1"/></svg>
-          </button>
-        </div>
-      </div>
-    </header>
-
-    <!-- 纯净视角恢复按钮（极轻文字浮层） -->
-    <button id="btn-restore-hud" class="restore-btn hidden" type="button">显示界面 · H</button>
-
-    <!-- 无框地标快速传送条（直接浮于渐进模糊带中） -->
-    <nav id="landmark-bar" class="hud-layer" aria-label="校园地标传送">
-      <div id="landmark-list" class="landmark-scroll"></div>
-    </nav>
-
-    <!-- 无框半透矢量雷达地图（桌面右下角无边框悬浮 / 手机端全屏高斯模糊轻弹层） -->
-    <div id="minimap-backdrop" class="minimap-backdrop" aria-hidden="true"></div>
-    <aside id="minimap-card" class="hud-layer minimap-float" title="点击地图任意位置空降传送">
-      <div class="minimap-caption">
-        <span>点击地图空降</span>
-        <button id="btn-map-close" class="map-close mobile-only" type="button" aria-label="关闭地图">关闭</button>
-      </div>
-      <canvas id="minimap" width="216" height="148"></canvas>
-    </aside>
-
-    <!-- 手机端轻雾无框触控操控层 -->
-    <div id="touch-controls" class="hud-layer" aria-label="触控游戏操控">
-      <div id="joystick-zone" class="joystick-zone">
-        <div id="joystick-base" class="joystick-base">
-          <div id="joystick-knob" class="joystick-knob"></div>
-        </div>
-      </div>
-
-      <div class="touch-actions">
-        <button id="btn-touch-sprint" class="touch-btn" type="button" aria-label="切换加速">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11.5 2.5L4.5 11h5l-1 6.5 7-8.5h-5l1-6.5z"/></svg>
-          <span>加速</span>
-        </button>
-        <button id="btn-touch-down" class="touch-btn hidden" type="button" aria-label="下降">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12m0 0l-4.5-4.5M10 16l4.5-4.5"/></svg>
-          <span>下降</span>
-        </button>
-        <button id="btn-touch-up" class="touch-btn touch-btn-primary" type="button" aria-label="跳跃或爬升">
-          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4m0 0L5.5 8.5M10 4l4.5 4.5"/></svg>
-          <span id="touch-up-label">跳跃</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 极轻无框提示文案 -->
-    <div id="toast" class="toast-line hidden" role="status" aria-live="polite"></div>
-
-    <!-- 全屏电影感沉浸启幕层（无弹窗卡片，直接铺于实时航拍之上） -->
-    <div id="overlay" class="overlay">
-      <div class="overlay-blur" aria-hidden="true"></div>
-      <div class="overlay-scrim" aria-hidden="true"></div>
-      <div class="welcome-stage">
-        <div class="welcome-badge">WOLFCAMPUS · 3D</div>
-        <h1 class="welcome-title">北师大香山中学</h1>
-        <p class="welcome-desc">自由漫游校园，发现隐藏彩蛋与疯狂水世界。</p>
-
-        <div id="load-block" class="load-block">
-          <div class="load-row">
-            <span id="load-text">正在载入最新校园场景…</span>
-            <span id="load-pct" class="mono">0%</span>
-          </div>
-          <div class="progress-track">
-            <div id="progress-bar" class="progress-fill"></div>
-          </div>
-        </div>
-
-        <div id="ready-block" class="ready-block hidden">
-          <div class="cta-row">
-            <button id="btn-enter-lock" class="cta-primary desktop-only-inline" type="button">进入第一人称漫游</button>
-            <button id="btn-enter-free" class="cta-secondary" type="button">
-              <span class="desktop-only-inline">拖拽视角自由逛</span>
-              <span class="mobile-only-inline">进入校园漫游</span>
-            </button>
-          </div>
-          <div id="scene-stats" class="scene-stats mono"></div>
-        </div>
-
-        <div class="hints-line desktop-keys">
-          <span><b>WASD</b> 移动</span>
-          <span><b>Shift</b> 奔跑</span>
-          <span><b>Space</b> 跳跃 / 爬升</span>
-          <span><b>F</b> 漫步 / 飞行</span>
-          <span><b>C</b> 切换角色</span>
-          <span><b>H</b> 纯净视角</span>
-        </div>
-
-        <div class="hints-line mobile-keys">
-          <span><b>左摇杆</b> 移动与奔跑</span>
-          <span><b>右滑屏</b> 环顾视角</span>
-          <span><b>顶栏角色</b> 变身奶龙/奶蛙</span>
-          <span><b>顶栏地图</b> 点选空降</span>
-        </div>
-      </div>
-    </div>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="building" viewBox="0 0 42 38"><path d="M21 2v4M3 16 21 6l18 10H3Zm4 4h28M9 20v13m8-13v13m8-13v13m8-13v13M4 34h34"/></symbol>
+</svg>
+<main>
+<section class="hero" id="top" aria-label="校园三维场景">
+  <div class="gallery">
+    <img src="/campus/plaza.jpg" alt="从东广场望向木铎楼，阳光照在雨后的教学楼上" class="active" fetchpriority="high" data-title="东广场">
+    <img src="/campus/hall.jpg" alt="从金声礼堂观众席望向舞台" aria-hidden="true" fetchpriority="low" data-title="金声礼堂">
+    <img src="/campus/dusk.jpg" alt="暮色中亮起灯光的校园全景" aria-hidden="true" fetchpriority="low" data-title="校园暮色">
   </div>
-
-  <script type="module" src="./app.bundle.js?v=20261227e"></script>
+  <header>
+    <a class="brand" href="/" aria-label="WolfCampus 首页"><svg><use href="#building"/></svg>WolfCampus</a>
+    <nav id="nav" aria-label="主导航"><a href="#about">项目介绍</a><a href="#blog">技术博客</a><a href="#join">素材征集</a></nav>
+    <a class="visit" href="/roam/">校园漫游 <svg><use href="#arrow"/></svg></a>
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="展开菜单"><span></span><span></span></button>
+  </header>
+  <div class="headline">
+    <p class="kicker">北师大香山中学<span></span>三维校园重建项目</p>
+    <h1>数字香山</h1>
+    <p class="lead">从一张张实拍照片出发，<br class="narrow">把每天走过的校园搬进浏览器。</p>
+    <div class="actions"><a class="cta" href="/roam/">进入 3D 漫游 <svg><use href="#arrow"/></svg></a><a class="more" href="#about">了解项目 <svg><use href="#arrow"/></svg></a></div>
+  </div>
+  <div class="controls">
+    <div class="scene" aria-live="polite" aria-atomic="true"><span id="num">01</span><div class="rule"><i></i></div><span class="count">03</span><span id="caption">东广场</span><span class="render">三维渲染</span></div>
+    <div class="switch"><button type="button" aria-label="上一张校园图"><svg><use href="#arrow"/></svg></button><button type="button" aria-label="下一张校园图"><svg><use href="#arrow"/></svg></button></div>
+  </div>
+</section>
+<section id="about" class="wrap">
+  <div class="about-text">
+    <p class="label">项目介绍</p>
+    <h2>从东门走进校园</h2>
+    <p>穿过东门，沿着广场走到木铎楼，再从二楼连廊绕去操场。数字香山把这些熟悉的路线连进了一个可以自由探索的三维校园。</p>
+    <p>我们对照实拍照片，用 Blender 和 Python 搭出楼体、窗框和栏杆，再将模型轻量化，让手机和电脑都能直接打开。你可以沿路步行，也可以切换到飞行模式，从空中认一认自己的教室。</p>
+    <a class="text-link" href="/roam/">去校园里走走 <svg><use href="#arrow"/></svg></a>
+  </div>
+  <figure><img src="/campus/dusk.jpg" loading="lazy" alt="从空中俯瞰黄昏时的校园建筑群" width="1280" height="720"><figcaption>校园全景　/　黄昏三维渲染</figcaption></figure>
+</section>
+<div class="wrap details">
+  <section id="blog">
+    <p class="label">技术博客</p><h2>校园是怎么搭出来的？</h2>
+    <p>从照片里判断一栋楼有多高，到让上百万个三角面在手机上流畅显示，我们会在这里记录建模、渲染和网页漫游的制作过程。</p>
+    <p class="status" id="posts">暂未发布文章</p>
+  </section>
+  <section id="join">
+    <p class="label">素材征集</p><h2>你镜头里的香山</h2>
+    <p>一段连廊、一处屋檐、一个平时少有人拍的角落，都能帮我们补齐校园细节。欢迎保留自己拍摄的照片或视频，尽量避开可辨认的人脸和个人信息。</p>
+    <p class="status" id="collection">征集暂未开放，届时会在这里提供飞书提交入口。</p>
+  </section>
+</div>
+</main>
+<footer class="wrap"><a class="brand" href="#top"><svg><use href="#building"/></svg>WolfCampus</a><span>数字香山</span><a href="#top">回到顶部 ↑</a></footer>
 </body>
 </html>
