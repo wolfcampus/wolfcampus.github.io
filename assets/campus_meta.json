@@ -1,0 +1,355 @@
+{
+  "name": "WolfCampus · 北师大香山中学",
+  "exportedAt": "2026-12-27 16:20:44",
+  "skies": {
+    "day": {
+      "file": "./assets/sky_day.jpg",
+      "sunDir": [
+        0.3767,
+        0.742,
+        -0.5546
+      ],
+      "sizeKB": 112.3
+    },
+    "golden": {
+      "file": "./assets/sky_golden.jpg",
+      "sunDir": [
+        0.6367,
+        0.2155,
+        -0.7404
+      ],
+      "sizeKB": 81.5
+    }
+  },
+  "stats": {
+    "sourceTris": 17492202,
+    "finalTris": 2514802,
+    "collidableTris": 1101596,
+    "drawBatches": 191,
+    "glbSizeMB": 20.03
+  },
+  "boundsBlender": {
+    "min": [
+      -3000.0,
+      -3000.0,
+      -0.48
+    ],
+    "max": [
+      3000.0,
+      3000.0,
+      50.0
+    ]
+  },
+  "campusPolygonBlender": [
+    [
+      -212.0,
+      118.0
+    ],
+    [
+      178.0,
+      118.0
+    ],
+    [
+      178.0,
+      -116.0
+    ],
+    [
+      -96.0,
+      -124.0
+    ],
+    [
+      -212.0,
+      -54.0
+    ]
+  ],
+  "minimapBuildings": [
+    {
+      "id": "east_gate",
+      "label": "东门",
+      "x": 178,
+      "y": -4,
+      "w": 10,
+      "h": 48,
+      "kind": "gate"
+    },
+    {
+      "id": "north_gate",
+      "label": "北门",
+      "x": 40,
+      "y": 115,
+      "w": 26,
+      "h": 10,
+      "kind": "gate"
+    },
+    {
+      "id": "south_gate",
+      "label": "南门",
+      "x": 60,
+      "y": -118,
+      "w": 26,
+      "h": 10,
+      "kind": "gate"
+    },
+    {
+      "id": "plaza",
+      "label": "文化广场",
+      "x": 120,
+      "y": -4,
+      "w": 110,
+      "h": 44,
+      "kind": "plaza"
+    },
+    {
+      "id": "muduo",
+      "label": "木铎楼",
+      "x": 42,
+      "y": -4,
+      "w": 44,
+      "h": 44,
+      "kind": "building"
+    },
+    {
+      "id": "water_shop",
+      "label": "疯狂水世界",
+      "x": 42,
+      "y": 38,
+      "w": 12,
+      "h": 8,
+      "kind": "shop"
+    },
+    {
+      "id": "liyun1",
+      "label": "励耘楼①",
+      "x": 122,
+      "y": 60,
+      "w": 86,
+      "h": 64,
+      "kind": "building"
+    },
+    {
+      "id": "liyun2",
+      "label": "励耘楼②",
+      "x": 122,
+      "y": -68,
+      "w": 86,
+      "h": 64,
+      "kind": "building"
+    },
+    {
+      "id": "art",
+      "label": "金声艺术中心",
+      "x": 22,
+      "y": -78,
+      "w": 44,
+      "h": 54,
+      "kind": "building"
+    },
+    {
+      "id": "gym",
+      "label": "体育馆·食堂",
+      "x": -38,
+      "y": -4,
+      "w": 76,
+      "h": 50,
+      "kind": "building"
+    },
+    {
+      "id": "track200",
+      "label": "200m架空跑道",
+      "x": -52,
+      "y": -78,
+      "w": 92,
+      "h": 49,
+      "kind": "track"
+    },
+    {
+      "id": "dorm_b",
+      "label": "男生宿舍",
+      "x": -62,
+      "y": 76,
+      "w": 42,
+      "h": 54,
+      "kind": "building"
+    },
+    {
+      "id": "dorm_g",
+      "label": "女生宿舍",
+      "x": -10,
+      "y": 76,
+      "w": 42,
+      "h": 54,
+      "kind": "building"
+    },
+    {
+      "id": "stadium",
+      "label": "400m主操场",
+      "x": -146,
+      "y": 14,
+      "w": 93,
+      "h": 176,
+      "kind": "track"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "east_plaza",
+      "key": "1",
+      "name": "正门广场",
+      "pos": [
+        156.0,
+        2.2,
+        4.0
+      ],
+      "lookAt": [
+        42.0,
+        12.0,
+        4.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "muduo",
+      "key": "2",
+      "name": "木铎楼",
+      "pos": [
+        76.0,
+        2.2,
+        4.0
+      ],
+      "lookAt": [
+        42.0,
+        14.0,
+        4.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "water_world",
+      "key": "3",
+      "name": "疯狂水世界",
+      "pos": [
+        42.0,
+        2.0,
+        -27.5
+      ],
+      "lookAt": [
+        42.0,
+        2.4,
+        -38.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "classroom",
+      "key": "4",
+      "name": "教室",
+      "pos": [
+        94.1,
+        1.4,
+        -42.4
+      ],
+      "lookAt": [
+        94.1,
+        1.8,
+        -34.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "gym_3f",
+      "key": "5",
+      "name": "体育馆",
+      "pos": [
+        -20.0,
+        11.4,
+        4.0
+      ],
+      "lookAt": [
+        -56.0,
+        12.2,
+        4.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "auditorium",
+      "key": "6",
+      "name": "礼堂",
+      "pos": [
+        22.0,
+        4.6,
+        76.0
+      ],
+      "lookAt": [
+        22.0,
+        3.2,
+        99.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "skybridge",
+      "key": "7",
+      "name": "二层连廊",
+      "pos": [
+        6.0,
+        7.0,
+        4.0
+      ],
+      "lookAt": [
+        -38.0,
+        10.0,
+        -10.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "stadium",
+      "key": "8",
+      "name": "操场",
+      "pos": [
+        -116.0,
+        2.2,
+        -14.0
+      ],
+      "lookAt": [
+        -185.0,
+        8.0,
+        -14.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "north_gate",
+      "key": "9",
+      "name": "北门",
+      "pos": [
+        40.0,
+        2.2,
+        -96.0
+      ],
+      "lookAt": [
+        40.0,
+        5.5,
+        -116.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "aerial",
+      "key": "0",
+      "name": "航拍",
+      "pos": [
+        185.0,
+        98.0,
+        135.0
+      ],
+      "lookAt": [
+        -10.0,
+        8.0,
+        -0.0
+      ],
+      "mode": "fly"
+    }
+  ]
+}
