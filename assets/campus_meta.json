@@ -1,6 +1,6 @@
 {
   "name": "WolfCampus · 北师大香山中学",
-  "exportedAt": "2026-12-27 16:20:44",
+  "exportedAt": "2026-12-29 18:58:56",
   "skies": {
     "day": {
       "file": "./assets/sky_day.jpg",
@@ -23,21 +23,21 @@
   },
   "stats": {
     "sourceTris": 17492202,
-    "finalTris": 2514802,
-    "collidableTris": 1101596,
-    "drawBatches": 191,
-    "glbSizeMB": 20.03
+    "finalTris": 1752662,
+    "collidableTris": 837962,
+    "drawBatches": 262,
+    "glbSizeMB": 14.53
   },
   "boundsBlender": {
     "min": [
-      -3000.0,
-      -3000.0,
+      -212.14,
+      -130.09,
       -0.48
     ],
     "max": [
-      3000.0,
-      3000.0,
-      50.0
+      180.08,
+      137.99,
+      49.95
     ]
   },
   "campusPolygonBlender": [
@@ -224,24 +224,8 @@
       "mode": "walk"
     },
     {
-      "id": "water_world",
-      "key": "3",
-      "name": "疯狂水世界",
-      "pos": [
-        42.0,
-        2.0,
-        -27.5
-      ],
-      "lookAt": [
-        42.0,
-        2.4,
-        -38.0
-      ],
-      "mode": "walk"
-    },
-    {
       "id": "classroom",
-      "key": "4",
+      "key": "3",
       "name": "教室",
       "pos": [
         94.1,
@@ -257,7 +241,7 @@
     },
     {
       "id": "gym_3f",
-      "key": "5",
+      "key": "4",
       "name": "体育馆",
       "pos": [
         -20.0,
@@ -273,7 +257,7 @@
     },
     {
       "id": "auditorium",
-      "key": "6",
+      "key": "5",
       "name": "礼堂",
       "pos": [
         22.0,
@@ -289,7 +273,7 @@
     },
     {
       "id": "skybridge",
-      "key": "7",
+      "key": "6",
       "name": "二层连廊",
       "pos": [
         3.0,
@@ -305,7 +289,7 @@
     },
     {
       "id": "stadium",
-      "key": "8",
+      "key": "7",
       "name": "操场",
       "pos": [
         -116.0,
@@ -321,7 +305,7 @@
     },
     {
       "id": "north_gate",
-      "key": "9",
+      "key": "8",
       "name": "北门",
       "pos": [
         40.0,
@@ -332,6 +316,22 @@
         40.0,
         5.5,
         -116.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "water_world",
+      "key": "9",
+      "name": "疯狂水世界",
+      "pos": [
+        42.0,
+        2.0,
+        -27.5
+      ],
+      "lookAt": [
+        42.0,
+        2.4,
+        -38.0
       ],
       "mode": "walk"
     },

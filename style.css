@@ -2,10 +2,13 @@
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
   --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
   --ink: rgba(255, 255, 255, 0.96);
-  --ink-soft: rgba(255, 255, 255, 0.66);
-  --ink-faint: rgba(255, 255, 255, 0.42);
-  --hairline: rgba(255, 255, 255, 0.18);
-  --shadow-text: 0 1px 10px rgba(8, 12, 18, 0.42);
+  --ink-soft: rgba(255, 255, 255, 0.74);
+  --ink-faint: rgba(255, 255, 255, 0.48);
+  --surface: rgba(16, 20, 26, 0.56);
+  --surface-hover: rgba(22, 27, 36, 0.72);
+  --surface-active: rgba(255, 255, 255, 0.94);
+  --hairline: rgba(255, 255, 255, 0.14);
+  --shadow-text: 0 1px 6px rgba(8, 12, 18, 0.42);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -74,8 +77,15 @@ button:focus-visible {
   pointer-events: none !important;
 }
 
+#load-block.hidden,
+#ready-block.hidden,
+#btn-retry.hidden,
+#overlay.hidden {
+  display: none !important;
+}
+
 .hud-layer {
-  transition: opacity 0.32s var(--ease-out), transform 0.32s var(--ease-out);
+  transition: opacity 0.28s var(--ease-out);
 }
 
 .hud-hidden .hud-layer,
@@ -85,7 +95,7 @@ body:has(#overlay:not(.hidden)) .hud-layer {
 }
 
 /* ============================================================================
-   iOS Multi-Layer Progressive Edge Blur + Soft Gradient Scrim (Zero Box Chrome)
+   Lightweight Progressive Gradient Scrim (Zero Multi-Pass Blur Flicker)
    ============================================================================ */
 .edge-blur {
   position: fixed;
@@ -97,69 +107,12 @@ body:has(#overlay:not(.hidden)) .hud-layer {
 
 .edge-blur-top {
   top: 0;
-  height: calc(max(12px, env(safe-area-inset-top)) + 108px);
+  height: calc(max(12px, env(safe-area-inset-top)) + 96px);
 }
 
 .edge-blur-bottom {
   bottom: 0;
-  height: calc(max(12px, env(safe-area-inset-bottom)) + 112px);
-}
-
-.blur-step {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-/* Smoothly layered Gaussian blur steps fading naturally into crystal clear viewport */
-.edge-blur-top .s1 {
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
-}
-.edge-blur-top .s2 {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 26%, transparent 78%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 26%, transparent 78%);
-}
-.edge-blur-top .s3 {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 14%, transparent 56%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 14%, transparent 56%);
-}
-.edge-blur-top .s4 {
-  backdrop-filter: blur(26px) saturate(140%);
-  -webkit-backdrop-filter: blur(26px) saturate(140%);
-  mask-image: linear-gradient(to bottom, #000 0%, transparent 38%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 38%);
-}
-
-.edge-blur-bottom .s1 {
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 42%, transparent 100%);
-}
-.edge-blur-bottom .s2 {
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 78%);
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 26%, transparent 78%);
-}
-.edge-blur-bottom .s3 {
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  mask-image: linear-gradient(to top, #000 0%, #000 14%, transparent 56%);
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 14%, transparent 56%);
-}
-.edge-blur-bottom .s4 {
-  backdrop-filter: blur(24px) saturate(140%);
-  -webkit-backdrop-filter: blur(24px) saturate(140%);
-  mask-image: linear-gradient(to top, #000 0%, transparent 38%);
-  -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 38%);
+  height: calc(max(12px, env(safe-area-inset-bottom)) + 96px);
 }
 
 .edge-scrim {
@@ -170,20 +123,18 @@ body:has(#overlay:not(.hidden)) .hud-layer {
 .top-scrim {
   background: linear-gradient(
     to bottom,
-    rgba(8, 12, 18, 0.44) 0%,
-    rgba(8, 12, 18, 0.20) 46%,
-    rgba(8, 12, 18, 0.05) 78%,
-    rgba(8, 12, 18, 0) 100%
+    rgba(10, 14, 20, 0.46) 0%,
+    rgba(10, 14, 20, 0.18) 50%,
+    rgba(10, 14, 20, 0) 100%
   );
 }
 
 .bottom-scrim {
   background: linear-gradient(
     to top,
-    rgba(8, 12, 18, 0.58) 0%,
-    rgba(8, 12, 18, 0.26) 48%,
-    rgba(8, 12, 18, 0.07) 80%,
-    rgba(8, 12, 18, 0) 100%
+    rgba(10, 14, 20, 0.56) 0%,
+    rgba(10, 14, 20, 0.22) 52%,
+    rgba(10, 14, 20, 0) 100%
   );
 }
 
@@ -262,8 +213,7 @@ body.pointer-locked #crosshair {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #e05a47;
-  box-shadow: 0 0 8px rgba(224, 90, 71, 0.7);
+  background: #c84b44;
   flex-shrink: 0;
 }
 
@@ -303,13 +253,15 @@ body.pointer-locked #crosshair {
 .nav-group {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
 }
 
 .nav-divider {
-  width: 1px;
-  height: 13px;
-  background: var(--hairline);
+  display: none;
 }
 
 .ghost-btn {
@@ -317,66 +269,56 @@ body.pointer-locked #crosshair {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 30px;
-  padding: 0 2px;
-  font-size: 13px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--ink-soft);
-  text-shadow: var(--shadow-text);
+  text-shadow: none;
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.15s var(--ease-out);
 }
 
 .ghost-btn svg {
-  width: 15px;
-  height: 15px;
-  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.35));
+  width: 14px;
+  height: 14px;
 }
 
 .ghost-btn:hover {
   color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .ghost-btn.active {
-  color: var(--ink);
+  background: var(--surface-active);
+  color: #111318;
   font-weight: 600;
-}
-
-.ghost-btn.active::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 14px;
-  height: 2px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 0 8px rgba(255, 255, 255, 0.75);
 }
 
 .avatar-pill {
-  color: #ffe37a;
-  font-weight: 600;
-  padding: 0 4px;
+  color: rgba(255, 255, 255, 0.88);
+  font-weight: 500;
 }
 
 .avatar-pill:hover {
-  color: #fff2b2;
+  color: #ffffff;
 }
 
 .avatar-pill svg {
   display: inline-block !important;
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
 }
 
 .icon-btn {
-  width: 30px;
+  width: 28px;
+  padding: 0;
   justify-content: center;
 }
 
 .icon-btn svg {
-  width: 17px;
-  height: 17px;
+  width: 15px;
+  height: 15px;
 }
 
 .restore-btn {
@@ -384,11 +326,13 @@ body.pointer-locked #crosshair {
   top: max(14px, env(safe-area-inset-top));
   right: 22px;
   height: 32px;
-  padding: 0 4px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
   font-size: 12.5px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.85);
-  text-shadow: var(--shadow-text);
+  color: var(--ink);
   z-index: 40;
 }
 
@@ -404,14 +348,16 @@ body.pointer-locked #crosshair {
 }
 
 .landmark-scroll {
-  display: flex;
+  display: inline-flex;
+  max-width: 100%;
   align-items: center;
-  gap: 18px;
-  padding: 6px 14px 10px 4px;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
   overflow-x: auto;
   scrollbar-width: none;
-  mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 28px), transparent 100%);
 }
 
 .landmark-scroll::-webkit-scrollbar {
@@ -424,43 +370,35 @@ body.pointer-locked #crosshair {
   display: inline-flex;
   align-items: baseline;
   gap: 5px;
-  padding: 4px 0 6px;
-  font-size: 13px;
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--ink-soft);
-  text-shadow: var(--shadow-text);
   white-space: nowrap;
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.15s var(--ease-out);
 }
 
 .lm-btn .lm-key {
   font-family: var(--font-mono);
-  font-size: 10.5px;
+  font-size: 10px;
   color: var(--ink-faint);
 }
 
 .lm-btn:hover {
   color: var(--ink);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .lm-btn.active {
-  color: var(--ink);
+  background: var(--surface-active);
+  color: #111318;
   font-weight: 600;
 }
 
 .lm-btn.active .lm-key {
-  color: rgba(255, 255, 255, 0.72);
-}
-
-.lm-btn.active::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2px;
-  border-radius: 999px;
-  background: #ffffff;
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  color: rgba(17, 19, 24, 0.55);
 }
 
 /* ============================================================================
@@ -469,12 +407,10 @@ body.pointer-locked #crosshair {
 .minimap-backdrop {
   position: fixed;
   inset: 0;
-  background: rgba(8, 12, 18, 0.45);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(8, 12, 18, 0.64);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.28s var(--ease-out);
+  transition: opacity 0.24s var(--ease-out);
   z-index: 44;
 }
 
@@ -492,8 +428,12 @@ body.pointer-locked #crosshair {
   flex-direction: column;
   align-items: flex-end;
   gap: 4px;
-  opacity: 0.86;
-  transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+  padding: 8px 10px 6px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  opacity: 0.92;
+  transition: opacity 0.22s var(--ease-out);
 }
 
 .minimap-float:hover {
@@ -506,9 +446,8 @@ body.pointer-locked #crosshair {
   justify-content: space-between;
   width: 100%;
   font-size: 10.5px;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
   color: var(--ink-soft);
-  text-shadow: var(--shadow-text);
   padding: 0 2px;
 }
 
@@ -516,7 +455,7 @@ body.pointer-locked #crosshair {
   font-size: 12px;
   font-weight: 500;
   color: var(--ink);
-  padding: 2px 4px;
+  padding: 2px 6px;
 }
 
 #minimap {
@@ -524,26 +463,28 @@ body.pointer-locked #crosshair {
   width: 216px;
   height: 148px;
   cursor: crosshair;
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.38));
 }
 
 /* ============================================================================
-   Toast (Pure Floating Line — No Box)
+   Toast (Compact Matte Capsule)
    ============================================================================ */
 .toast-line {
   position: fixed;
-  top: calc(max(14px, env(safe-area-inset-top)) + 56px);
+  top: calc(max(14px, env(safe-area-inset-top)) + 54px);
   left: 50%;
   transform: translateX(-50%);
-  font-size: 13px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(16, 20, 26, 0.78);
+  border: 1px solid var(--hairline);
+  font-size: 12.5px;
   font-weight: 500;
   letter-spacing: -0.01em;
   color: var(--ink);
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
   z-index: 45;
   pointer-events: none;
   white-space: nowrap;
-  transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+  transition: opacity 0.24s var(--ease-out);
 }
 
 /* ============================================================================
@@ -585,9 +526,7 @@ body.touch-ui #touch-controls {
   width: 112px;
   height: 112px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.03) 62%, transparent 100%);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(16, 20, 26, 0.44);
   border: 1px solid rgba(255, 255, 255, 0.22);
   display: flex;
   align-items: center;
@@ -599,16 +538,14 @@ body.touch-ui #touch-controls {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.24));
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  background: rgba(255, 255, 255, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.56);
   transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
 .joystick-knob.sprinting {
-  background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.62));
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.90);
 }
 
 .touch-actions {
@@ -627,10 +564,8 @@ body.touch-ui #touch-controls {
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 78%, transparent 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(16, 20, 26, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.22);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -639,7 +574,6 @@ body.touch-ui #touch-controls {
   font-size: 10.5px;
   font-weight: 500;
   color: var(--ink);
-  text-shadow: var(--shadow-text);
   touch-action: none;
 }
 
@@ -676,13 +610,7 @@ body.touch-ui #touch-controls {
 }
 
 .overlay-blur {
-  position: absolute;
-  inset: 0;
-  backdrop-filter: blur(22px) saturate(135%);
-  -webkit-backdrop-filter: blur(22px) saturate(135%);
-  mask-image: linear-gradient(to top, #000 0%, #000 32%, transparent 74%);
-  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 32%, transparent 74%);
-  pointer-events: none;
+  display: none;
 }
 
 .overlay-scrim {
@@ -690,9 +618,9 @@ body.touch-ui #touch-controls {
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(9, 13, 20, 0.84) 0%,
-    rgba(9, 13, 20, 0.52) 38%,
-    rgba(9, 13, 20, 0.14) 72%,
+    rgba(9, 13, 20, 0.88) 0%,
+    rgba(9, 13, 20, 0.56) 36%,
+    rgba(9, 13, 20, 0.16) 72%,
     rgba(9, 13, 20, 0.22) 100%
   );
   pointer-events: none;
@@ -755,8 +683,28 @@ body.touch-ui #touch-controls {
   width: 0%;
   height: 100%;
   background: #ffffff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.85);
   transition: width 0.2s var(--ease-out);
+}
+
+.progress-fill.indeterminate {
+  width: 35% !important;
+  animation: progress-slide 1.2s ease-in-out infinite;
+}
+
+@keyframes progress-slide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(320%); }
+}
+
+.cta-retry {
+  margin-top: 14px;
+  height: 36px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111318;
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .ready-block {
@@ -919,28 +867,23 @@ body.touch-ui #touch-controls {
     padding: 2px;
     height: 34px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
   }
 
   .mode-group .ghost-btn {
-    height: 30px;
+    height: 28px;
     padding: 0 12px;
     border-radius: 999px;
     font-size: 12.5px;
-    color: rgba(255, 255, 255, 0.72);
+    color: rgba(255, 255, 255, 0.76);
     white-space: nowrap;
   }
 
   .mode-group .ghost-btn.active {
-    background: rgba(255, 255, 255, 0.22);
-    color: #ffffff;
+    background: var(--surface-active);
+    color: #111318;
     font-weight: 600;
-  }
-
-  .mode-group .ghost-btn.active::after {
-    display: none;
   }
 
   .action-group {
@@ -948,29 +891,28 @@ body.touch-ui #touch-controls {
     justify-self: end;
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
+    padding: 2px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
     min-width: 0;
     max-width: 100%;
   }
 
   .action-group .ghost-btn {
-    height: 34px;
-    padding: 0 12px;
+    height: 28px;
+    padding: 0 11px;
     border-radius: 999px;
-    font-size: 12.5px;
+    font-size: 12px;
     white-space: nowrap;
-    background: rgba(255, 255, 255, 0.10);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     color: rgba(255, 255, 255, 0.9);
   }
 
   .action-group .avatar-pill {
-    background: rgba(255, 227, 122, 0.14);
-    color: #ffe37a;
-    padding: 0 11px;
+    padding: 0 10px;
     min-width: 0;
-    max-width: 136px;
+    max-width: 124px;
     overflow: hidden;
   }
 
@@ -985,14 +927,13 @@ body.touch-ui #touch-controls {
     flex-shrink: 0;
   }
 
-  .brand-title,
-  .brand-sep {
-    display: none;
+  .brand-title {
+    font-size: 13px;
   }
 
   .brand-line {
-    font-size: 15px;
-    gap: 7px;
+    font-size: 13.5px;
+    gap: 6px;
   }
 
   .zone-label {
@@ -1004,7 +945,7 @@ body.touch-ui #touch-controls {
   }
 
   .telemetry-line {
-    padding-left: 13px;
+    padding-left: 12px;
     font-size: 10.5px;
     white-space: nowrap;
     overflow: hidden;
@@ -1020,20 +961,22 @@ body.touch-ui #touch-controls {
     display: none;
   }
 
+  .util-group {
+    padding: 2px;
+    gap: 2px;
+  }
+
   .icon-btn {
-    width: 34px;
-    height: 34px;
+    width: 30px;
+    height: 30px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     justify-content: center;
   }
 
   .icon-btn svg {
     display: block;
-    width: 17px;
-    height: 17px;
+    width: 16px;
+    height: 16px;
   }
 
   #landmark-bar {
@@ -1044,8 +987,8 @@ body.touch-ui #touch-controls {
   }
 
   .landmark-scroll {
-    gap: 18px;
-    padding: 4px 20px 8px 0;
+    gap: 4px;
+    padding: 3px;
   }
 
   .lm-btn {
@@ -1082,7 +1025,7 @@ body.touch-ui #touch-controls {
   }
 
   .toast-line {
-    top: calc(max(10px, env(safe-area-inset-top)) + 132px);
+    top: calc(max(10px, env(safe-area-inset-top)) + 142px);
     font-size: 12px;
   }
 

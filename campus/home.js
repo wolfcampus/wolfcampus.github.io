@@ -39,7 +39,7 @@ function toggle(open) {
   nav.classList.toggle('open',open);
 }
 menu.onclick=()=>toggle(!nav.classList.contains('open'));
-document.addEventListener('click',e=>{ if (!menu.contains(e.target)) toggle(false); });
+document.addEventListener('click',e=>{ if (!menu.contains(e.target) && !nav.contains(e.target)) toggle(false); });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus();}
   if(e.key==='ArrowLeft'||e.key==='ArrowRight')change(e.key==='ArrowLeft'?-1:1);
