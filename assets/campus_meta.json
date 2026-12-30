@@ -1,6 +1,6 @@
 {
   "name": "WolfCampus · 北师大香山中学",
-  "exportedAt": "2026-12-30 18:33:29",
+  "exportedAt": "2026-12-30 19:06:35",
   "skies": {
     "day": {
       "file": "./assets/sky_day.jpg",
@@ -23,15 +23,48 @@
   },
   "stats": {
     "sourceTris": 18112370,
-    "finalTris": 2394950,
-    "collidableTris": 1001302,
-    "drawBatches": 303,
-    "glbSizeMB": 18.14
+    "finalTris": 1057252,
+    "outdoorTris": 616065,
+    "detailTris": 196996,
+    "interiorTris": 441187,
+    "collidableTris": 447068,
+    "drawBatches": 144,
+    "outdoorBatches": 66,
+    "detailBatches": 16,
+    "multiMatMeshes": 0,
+    "materialCount": 118,
+    "zoneStats": {
+      "INT_LIB_": {
+        "tris": 172066,
+        "batches": 26
+      },
+      "INT_GYM_": {
+        "tris": 147002,
+        "batches": 27
+      },
+      "INT_AUD_": {
+        "tris": 68995,
+        "batches": 12
+      },
+      "INT_CLS_": {
+        "tris": 53124,
+        "batches": 13
+      },
+      "DETAIL_": {
+        "tris": 196996,
+        "batches": 16
+      },
+      "OUTDOOR": {
+        "tris": 419069,
+        "batches": 50
+      }
+    },
+    "glbSizeMB": 8.84
   },
   "boundsBlender": {
     "min": [
       -212.14,
-      -130.09,
+      -130.04,
       -0.48
     ],
     "max": [

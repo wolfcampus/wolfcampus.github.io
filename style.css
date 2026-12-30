@@ -310,6 +310,13 @@ body.pointer-locked #crosshair {
   height: 14px;
 }
 
+.quality-pill {
+  padding: 0 10px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
 .icon-btn {
   width: 28px;
   padding: 0;
@@ -1025,6 +1032,11 @@ body.touch-ui #touch-controls {
     font-size: 12px;
     white-space: nowrap;
     color: rgba(255, 255, 255, 0.9);
+  }
+
+  .action-group .quality-pill {
+    padding: 0 9px;
+    flex-shrink: 0;
   }
 
   .action-group .avatar-pill {
