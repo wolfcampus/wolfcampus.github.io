@@ -328,6 +328,11 @@ body.pointer-locked #crosshair {
   height: 15px;
 }
 
+.icon-btn.active {
+  background: var(--surface-active);
+  color: #111318;
+}
+
 .restore-btn {
   position: fixed;
   top: max(14px, env(safe-area-inset-top));
@@ -492,6 +497,74 @@ body.pointer-locked #crosshair {
   pointer-events: none;
   white-space: nowrap;
   transition: opacity 0.24s var(--ease-out);
+}
+
+/* ============================================================================
+   Emote Capsule Bar (Minimal Apple Frosted Pill)
+   ============================================================================ */
+.emote-bar {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 104px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  max-width: calc(100vw - 24px);
+  border-radius: 999px;
+  background: rgba(16, 20, 26, 0.72);
+  border: 1px solid var(--hairline);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  z-index: 33;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: opacity 0.22s var(--ease-out), transform 0.24s var(--ease-out);
+}
+
+.emote-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.emote-bar.hidden {
+  transform: translateX(-50%) translateY(8px);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.emote-btn {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  background: transparent;
+  transition: background-color 0.16s var(--ease-out), color 0.16s var(--ease-out), transform 0.14s var(--ease-out);
+}
+
+.emote-btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.9;
+}
+
+.emote-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.emote-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.18);
 }
 
 /* ============================================================================
@@ -1159,6 +1232,28 @@ body.touch-ui #touch-controls {
     font-size: 12px;
   }
 
+  .emote-bar {
+    bottom: calc(max(22px, env(safe-area-inset-bottom)) + 210px);
+    padding: 4px;
+    gap: 1px;
+  }
+
+  .emote-btn {
+    flex-direction: column;
+    height: auto;
+    min-width: 48px;
+    padding: 6px 8px;
+    gap: 2px;
+    border-radius: 16px;
+    font-size: 10.5px;
+    line-height: 1.15;
+  }
+
+  .emote-btn svg {
+    width: 15px;
+    height: 15px;
+  }
+
   .soccer-hud {
     bottom: calc(max(22px, env(safe-area-inset-bottom)) + 158px);
     padding: 4px 5px 4px 10px;
@@ -1189,6 +1284,9 @@ body.touch-ui #touch-controls {
 }
 
 @media (max-height: 460px) and (pointer: coarse) {
+  .emote-bar {
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 50px);
+  }
   .soccer-hud {
     bottom: max(12px, env(safe-area-inset-bottom));
   }

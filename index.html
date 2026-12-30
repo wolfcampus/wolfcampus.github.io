@@ -13,8 +13,8 @@
 <meta property="og:url" content="https://wolfcampus.github.io/">
 <meta property="og:image" content="https://wolfcampus.github.io/campus/plaza.jpg">
 <link rel="icon" href="/campus/mark.svg">
-<link rel="stylesheet" href="/campus/home.css?v=20261230">
-<script src="/campus/home.js?v=20261230" defer></script>
+<link rel="stylesheet" href="/campus/home.css?v=20261230c">
+<script src="/campus/home.js?v=20261230c" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -67,21 +67,21 @@
       <p class="section-desc">先用白模推敲建筑体块、比例与门窗构件，再赋予红砖、石材与自然天光。拖动滑块，对照同一机位下的模型结构与写实光影。</p>
     </div>
     <div class="compare-tabs" role="tablist" aria-label="切换对比机位">
-      <button type="button" class="compare-tab active" role="tab" aria-selected="true" data-clay="/campus/compare-gate-clay.jpg" data-real="/campus/compare-gate-real.jpg" data-alt-clay="正门中轴白模模型，呈现门楼拱券、校徽浮雕与铁门细节" data-alt-real="正门中轴写实渲染，红砖门楼与雨后石板倒影" data-note="正门中轴　/　校门拱券、校徽石刻与双开铁门">正门中轴</button>
-      <button type="button" class="compare-tab" role="tab" aria-selected="false" data-clay="/campus/compare-orbit-clay.jpg" data-real="/campus/compare-orbit-real.jpg" data-alt-clay="校园高空俯瞰白模模型，展示完整建筑体块与植被布局" data-alt-real="校园高空俯瞰写实渲染，呈现田径场、架空跑道与楼群材质" data-note="校园全景　/　运动场、架空跑道、体育馆与宿舍楼群">校园全景</button>
-      <button type="button" class="compare-tab" role="tab" aria-selected="false" data-clay="/campus/compare-plaza-clay.jpg" data-real="/campus/compare-plaza-real.jpg" data-alt-clay="东广场中轴白模模型，可见两侧教学楼与中央木铎楼" data-alt-real="东广场中轴写实渲染，阳光穿过树影落在反光石板路上" data-note="东广场　/　中轴线、励耘楼立面与中央木铎楼">东广场</button>
+      <button type="button" class="compare-tab active" role="tab" aria-selected="true" data-clay="/campus/compare-gate-clay.jpg" data-real="/campus/compare-gate-real.jpg" data-alt-clay="正门中轴白模，呈现门楼拱券、校徽浮雕与铁门细节" data-alt-real="正门中轴写实渲染，红砖门楼与雨后石板倒影" data-note="正门中轴　/　校门拱券、校徽石刻与双开铁门">正门中轴</button>
+      <button type="button" class="compare-tab" role="tab" aria-selected="false" data-clay="/campus/compare-orbit-clay.jpg" data-real="/campus/compare-orbit-real.jpg" data-alt-clay="校园高空俯瞰白模，展示完整建筑体块与植被布局" data-alt-real="校园高空俯瞰写实渲染，呈现田径场、架空跑道与楼群材质" data-note="校园全景　/　运动场、架空跑道、体育馆与宿舍楼群">校园全景</button>
+      <button type="button" class="compare-tab" role="tab" aria-selected="false" data-clay="/campus/compare-plaza-clay.jpg" data-real="/campus/compare-plaza-real.jpg" data-alt-clay="东广场中轴白模，可见两侧教学楼与中央木铎楼" data-alt-real="东广场中轴写实渲染，阳光穿过树影落在反光石板路上" data-note="东广场　/　中轴线、励耘楼立面与中央木铎楼">东广场</button>
     </div>
   </div>
   <div class="compare-wrap">
     <div class="compare-stage" id="compare-stage" style="--split:50%">
       <img class="compare-img compare-real" id="compare-real" src="/campus/compare-gate-real.jpg" alt="正门中轴写实渲染，红砖门楼与雨后石板倒影" width="1600" height="900" loading="lazy" draggable="false">
       <div class="compare-clay-layer">
-        <img class="compare-img compare-clay" id="compare-clay" src="/campus/compare-gate-clay.jpg" alt="正门中轴白模模型，呈现门楼拱券、校徽浮雕与铁门细节" width="1600" height="900" loading="lazy" draggable="false">
+        <img class="compare-img compare-clay" id="compare-clay" src="/campus/compare-gate-clay.jpg" alt="正门中轴白模，呈现门楼拱券、校徽浮雕与铁门细节" width="1600" height="900" loading="lazy" draggable="false">
       </div>
-      <span class="compare-badge badge-clay">白模模型</span>
+      <span class="compare-badge badge-clay">建筑白模</span>
       <span class="compare-badge badge-real">写实渲染</span>
       <div class="compare-divider" aria-hidden="true"></div>
-      <button type="button" class="compare-handle" id="compare-handle" role="slider" aria-label="拖动对比白模模型与写实渲染，支持左右方向键微调" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <button type="button" class="compare-handle" id="compare-handle" role="slider" aria-label="拖动对比白模与写实渲染，支持左右方向键微调" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l-6-6 6-6M15 6l6 6-6 6"/></svg>
       </button>
     </div>
@@ -111,11 +111,11 @@
       <div class="card-media"><img src="/campus/render-badminton.jpg" alt="羽毛球馆蓝色地胶与羽毛球特写三维渲染" width="1600" height="900" loading="lazy"></div>
       <div class="card-meta"><div class="card-top"><span class="card-title">羽毛球馆</span><span class="card-tag">局部特写</span></div><p class="card-desc">蓝色地胶球场与羽毛球近景景深</p></div>
     </button>
-    <button type="button" class="gallery-card" data-src="/campus/render-pingpong.jpg" data-title="乒乓球夹层" data-tag="体育场馆" data-desc="体育馆三楼夹层乒乓球台，透过玻璃栏杆可俯瞰下方篮球场。">
-      <div class="card-media"><img src="/campus/render-pingpong.jpg" alt="体育馆二层乒乓球夹层与球网三维渲染" width="1600" height="900" loading="lazy"></div>
-      <div class="card-meta"><div class="card-top"><span class="card-title">乒乓球夹层</span><span class="card-tag">体育场馆</span></div><p class="card-desc">二层夹层球台与俯瞰篮球馆栏杆</p></div>
+    <button type="button" class="gallery-card" data-src="/campus/render-pingpong.jpg" data-title="乒乓球夹层" data-tag="体育场馆" data-desc="体育馆三楼夹层乒乓球台，透过金属护栏可俯瞰下方篮球场。">
+      <div class="card-media"><img src="/campus/render-pingpong.jpg" alt="体育馆三楼乒乓球夹层与球网三维渲染" width="1600" height="900" loading="lazy"></div>
+      <div class="card-meta"><div class="card-top"><span class="card-title">乒乓球夹层</span><span class="card-tag">体育场馆</span></div><p class="card-desc">三楼夹层球台与俯瞰篮球馆护栏</p></div>
     </button>
-    <button type="button" class="gallery-card" data-src="/campus/render-classroom.jpg" data-title="励耘楼教室" data-tag="教学空间" data-desc="教室内部一比一还原桌椅、课本、推拉黑板与窗外对侧教学楼。">
+    <button type="button" class="gallery-card" data-src="/campus/render-classroom.jpg" data-title="励耘楼教室" data-tag="教学空间" data-desc="还原教室内课桌椅、课本、推拉黑板与窗外对侧教学楼。">
       <div class="card-media"><img src="/campus/render-classroom.jpg" alt="励耘楼标准教室内部课桌与黑板三维渲染" width="1600" height="900" loading="lazy"></div>
       <div class="card-meta"><div class="card-top"><span class="card-title">励耘楼教室</span><span class="card-tag">教学空间</span></div><p class="card-desc">课桌黑板细节与窗外校园实景</p></div>
     </button>
@@ -166,6 +166,20 @@
   <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="下一张"><svg><use href="#chevron"/></svg></button>
 </div>
 
-<footer class="wrap"><a class="brand" href="#top"><svg><use href="#building"/></svg>WolfCampus</a><span class="project-logo"><img src="/campus/xiangshan-cn.png" width="484" height="132" alt="数字香山"></span><a href="#top">回到顶部 ↑</a></footer>
+<footer class="wrap">
+  <div class="footer-row">
+    <a class="brand" href="#top"><svg><use href="#building"/></svg>WolfCampus</a>
+    <span class="project-logo"><img src="/campus/xiangshan-cn.png" width="484" height="132" alt="数字香山"></span>
+    <a class="back-top" href="#top">回到顶部 ↑</a>
+  </div>
+  <div class="footer-credits" aria-label="特别鸣谢">
+    <span class="credits-label">特别鸣谢</span>
+    <a href="https://sms3d.cn" target="_blank" rel="noopener noreferrer">SMS3D 项目 ↗</a>
+    <span class="credits-sep" aria-hidden="true">·</span>
+    <a href="https://space.bilibili.com/2079333013" target="_blank" rel="noopener noreferrer">Bilibili / lambdark ↗</a>
+    <span class="credits-sep" aria-hidden="true">·</span>
+    <span class="credits-text">小红书 / 小水母</span>
+  </div>
+</footer>
 </body>
 </html>

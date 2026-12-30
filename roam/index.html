@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0f1722" />
   <title>数字香山 · 3D 校园漫游</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 38' fill='none' stroke='%23132f40' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 2v4M3 16 21 6l18 10H3Zm4 4h28M9 20v13m8-13v13m8-13v13m8-13v13M4 34h34'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=20261230b" />
+  <link rel="stylesheet" href="./style.css?v=20261230c" />
 </head>
 <body>
   <div id="app">
@@ -89,6 +89,10 @@
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.2l4.7-1.7 4.6 1.7 4.7-1.7v11.3l-4.7 1.7-4.6-1.7L3 16.5V5.2z"/><path d="M7.7 3.5v11.3M12.3 5.2v11.3"/></svg>
           </button>
 
+          <button id="btn-emote" class="ghost-btn icon-btn" type="button" title="发送表情 (G)" aria-label="发送表情" aria-expanded="false">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.2"/><path d="M7.2 11.8c.7 1.3 1.7 1.9 2.8 1.9s2.1-.6 2.8-1.9"/><circle cx="7.6" cy="8.2" r=".75" fill="currentColor" stroke="none"/><circle cx="12.4" cy="8.2" r=".75" fill="currentColor" stroke="none"/></svg>
+          </button>
+
           <button id="btn-help" class="ghost-btn icon-btn" type="button" title="操作指南 (?)" aria-label="操作指南">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="7.2"/><path d="M8.1 7.8a2 2 0 1 1 2.9 1.8c-.7.4-1 .8-1 1.6v.4"/><circle cx="10" cy="14.2" r=".7" fill="currentColor" stroke="none"/></svg>
           </button>
@@ -145,6 +149,34 @@
     <!-- 极轻无框提示文案 -->
     <div id="toast" class="toast-line hidden" role="status" aria-live="polite"></div>
 
+    <!-- 极简交互表情胶囊条（按 G 或点击顶栏表情按钮展开） -->
+    <div id="emote-bar" class="hud-layer emote-bar hidden" role="toolbar" aria-label="发送表情">
+      <button class="emote-btn" type="button" data-emote-label="招手" aria-label="招手">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10.5V5.8a1.1 1.1 0 0 1 2.2 0V9m0-4.2a1.1 1.1 0 0 1 2.2 0V9m0-3.2a1.1 1.1 0 0 1 2.2 0v5.1c0 3-2 5.3-4.8 5.3a4.6 4.6 0 0 1-3.9-2.2l-1.9-3a1.1 1.1 0 0 1 1.8-1.2l1.2 1.7"/><path d="M4.2 4.6l1.3 1.3m10.3-1.3l-1.3 1.3"/></svg>
+        <span>招手</span>
+      </button>
+      <button class="emote-btn" type="button" data-emote-label="比心" aria-label="比心">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16s-5.8-3.6-5.8-7.7a3.3 3.3 0 0 1 5.8-2.1 3.3 3.3 0 0 1 5.8 2.1C15.8 12.4 10 16 10 16z"/></svg>
+        <span>比心</span>
+      </button>
+      <button class="emote-btn" type="button" data-emote-label="约球" aria-label="约球">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.8"/><path d="M10 6.8l2.6 1.9-1 3.1H8.4l-1-3.1L10 6.8zM10 6.8V3.4m2.6 5.3l3.6-1.2m-4.6 4.3l2 3.2m-5.2-3.2l-2 3.2m1-6.3L3.8 7.5"/></svg>
+        <span>约球</span>
+      </button>
+      <button class="emote-btn" type="button" data-emote-label="开心" aria-label="开心">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.8"/><path d="M6.8 8.7c.4-.7 1.3-.7 1.7 0m3 0c.4-.7 1.3-.7 1.7 0M7 11.9c.7 1.4 1.8 2 3 2s2.3-.6 3-2"/></svg>
+        <span>开心</span>
+      </button>
+      <button class="emote-btn" type="button" data-emote-label="惊叹" aria-label="惊叹">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.2l1.8 4.4 4.7.4-3.6 3.1 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3.1 4.7-.4L10 3.2z"/></svg>
+        <span>惊叹</span>
+      </button>
+      <button class="emote-btn" type="button" data-emote-label="加油" aria-label="加油">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.8V4.6m0 0L5.6 9m4.4-4.4L14.4 9"/><path d="M5.2 15.8h9.6"/></svg>
+        <span>加油</span>
+      </button>
+    </div>
+
     <!-- 操场踢足球极简胶囊条（仅在 400m 操场范围内显现） -->
     <div id="soccer-hud" class="hud-layer soccer-hud hidden" role="region" aria-label="操场踢足球控制">
       <div class="soccer-score-pill">
@@ -173,7 +205,7 @@
       <div class="welcome-stage">
         <a class="welcome-badge" href="/" style="text-decoration:none;color:inherit;display:inline-block;padding:10px">← 返回数字香山首页</a>
         <h1 class="welcome-title">北师大香山中学</h1>
-        <p class="welcome-desc">自由漫步或低空飞行，在线探索北师大香山中学三维校园。</p>
+        <p class="welcome-desc">自由漫步或低空飞行，走进熟悉的三维校园。</p>
 
         <div id="load-block" class="load-block">
           <div class="load-row">
@@ -204,19 +236,20 @@
           <span><b>F</b> 漫步 / 飞行</span>
           <span><b>C</b> 切换角色</span>
           <span><b>E</b> 踢球</span>
+          <span><b>G</b> 表情</span>
           <span><b>H</b> 纯净视角</span>
         </div>
 
         <div class="hints-line mobile-keys">
           <span><b>左摇杆</b> 移动与奔跑</span>
           <span><b>右滑屏</b> 环顾视角</span>
-          <span><b>顶栏角色</b> 切换趣味角色</span>
+          <span><b>顶栏角色</b> 切换视角角色</span>
           <span><b>顶栏地图</b> 点选空降</span>
         </div>
       </div>
     </div>
   </div>
 
-  <script type="module" src="./app.bundle.js?v=20261230b"></script>
+  <script type="module" src="./app.bundle.js?v=20261230c"></script>
 </body>
 </html>
