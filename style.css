@@ -690,8 +690,27 @@ body.pointer-locked #crosshair {
    ============================================================================ */
 .mobile-only,
 .mobile-only-inline,
-.mobile-keys {
+.mobile-keys,
+.portrait-only,
+.mobile-sheet,
+.sheet-backdrop {
   display: none;
+}
+
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 12, 18, 0.52);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 42;
+  transition: opacity 0.24s var(--ease-out);
+}
+
+.sheet-backdrop.open {
+  display: block;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 #touch-controls {
@@ -1312,6 +1331,462 @@ body.touch-ui #touch-controls {
     width: 48px;
     height: 48px;
   }
+}
+
+/* ============================================================================
+   Dedicated Mobile Portrait UI (Auto-Detected via body.device-mobile-portrait)
+   Single-row minimal top island + Bottom thumb-zone sheets & ergonomic controls
+   ============================================================================ */
+body.device-mobile-portrait .desktop-only,
+body.device-mobile-portrait .desktop-only-inline,
+body.device-mobile-portrait .hints-line.desktop-keys,
+body.device-mobile-portrait .non-portrait-only,
+body.device-mobile-portrait .mobile-landscape-only,
+body.device-mobile-portrait .mode-group,
+body.device-mobile-portrait .sky-group,
+body.device-mobile-portrait .action-group {
+  display: none !important;
+}
+
+body.device-mobile-portrait .mobile-only,
+body.device-mobile-portrait .portrait-only {
+  display: inline-flex;
+}
+
+body.device-mobile-portrait .mobile-only-inline {
+  display: inline;
+}
+
+body.device-mobile-portrait .hints-line.mobile-keys {
+  display: flex;
+}
+
+body.device-mobile-portrait .edge-blur-top {
+  height: calc(max(12px, env(safe-area-inset-top)) + 74px);
+}
+
+body.device-mobile-portrait .edge-blur-bottom {
+  height: calc(max(14px, env(safe-area-inset-bottom)) + 160px);
+}
+
+body.device-mobile-portrait #topbar {
+  top: max(10px, env(safe-area-inset-top));
+  left: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+body.device-mobile-portrait .topbar-left {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(16, 20, 26, 0.56);
+  border: 1px solid var(--hairline);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+
+body.device-mobile-portrait .title-stack {
+  gap: 1px;
+}
+
+body.device-mobile-portrait .brand-title,
+body.device-mobile-portrait .brand-sep {
+  display: none;
+}
+
+body.device-mobile-portrait .brand-line {
+  font-size: 13px;
+  gap: 6px;
+}
+
+body.device-mobile-portrait .zone-label {
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.device-mobile-portrait .telemetry-line {
+  padding-left: 12px;
+  font-size: 10px;
+  gap: 4px;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+body.device-mobile-portrait #telemetry > span:nth-child(4),
+body.device-mobile-portrait #telemetry > span:nth-child(5) {
+  display: none;
+}
+
+body.device-mobile-portrait .topbar-right {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+body.device-mobile-portrait .util-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(16, 20, 26, 0.56);
+  border: 1px solid var(--hairline);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  pointer-events: auto;
+}
+
+body.device-mobile-portrait .icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  justify-content: center;
+}
+
+body.device-mobile-portrait .icon-btn svg {
+  display: block;
+  width: 17px;
+  height: 17px;
+}
+
+/* Portrait Bottom Landmark Card Sheet */
+body.device-mobile-portrait #landmark-bar {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  top: auto;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 46;
+  padding: 10px 14px 16px;
+  border-radius: 24px;
+  background: rgba(16, 20, 26, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px);
+  transition: opacity 0.24s var(--ease-out), transform 0.28s var(--ease-out);
+}
+
+body.device-mobile-portrait #landmark-bar.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+body.device-mobile-portrait .landmark-scroll {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+}
+
+body.device-mobile-portrait .lm-btn {
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 14px;
+  justify-content: space-between;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+body.device-mobile-portrait .lm-btn.active {
+  background: #ffffff;
+  color: #111318;
+  font-weight: 600;
+}
+
+body.device-mobile-portrait .lm-btn .lm-key {
+  display: inline-block;
+  font-size: 11px;
+  opacity: 0.45;
+}
+
+/* Portrait Bottom Settings Sheet */
+body.device-mobile-portrait .mobile-sheet {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 46;
+  padding: 10px 16px 16px;
+  border-radius: 24px;
+  background: rgba(16, 20, 26, 0.90);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  -webkit-backdrop-filter: blur(24px) saturate(1.3);
+  backdrop-filter: blur(24px) saturate(1.3);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  pointer-events: auto;
+  transition: opacity 0.24s var(--ease-out), transform 0.28s var(--ease-out);
+}
+
+body.device-mobile-portrait .mobile-sheet.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(24px);
+}
+
+body:not(.device-mobile-portrait) .portrait-only {
+  display: none;
+}
+
+body.device-mobile-portrait .sheet-grabber {
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  margin: 0 auto 2px;
+  display: block;
+}
+
+body.device-mobile-portrait .sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.sheet-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sheet-close {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.86);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.10);
+}
+
+.sheet-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sheet-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.56);
+}
+
+.sheet-seg {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.sheet-seg-btn {
+  height: 36px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.80);
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out);
+}
+
+.sheet-seg-btn.active {
+  background: #ffffff;
+  color: #111318;
+  font-weight: 600;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sheet-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.sheet-action-btn:active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.sheet-action-k {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.sheet-action-btn strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.sheet-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.sheet-link-btn {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+  padding: 6px 12px;
+}
+
+/* Portrait Thumb-Zone Controls, Minimap, Toast, Soccer & Emote */
+body.device-mobile-portrait .joystick-zone {
+  left: max(14px, env(safe-area-inset-left));
+  bottom: calc(max(22px, env(safe-area-inset-bottom)) + 10px);
+  width: 132px;
+  height: 132px;
+}
+
+body.device-mobile-portrait .joystick-base {
+  width: 112px;
+  height: 112px;
+  background: rgba(16, 20, 26, 0.42);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+body.device-mobile-portrait .touch-actions {
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 10px);
+  gap: 10px;
+}
+
+body.device-mobile-portrait .touch-btn {
+  width: 52px;
+  height: 52px;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+body.device-mobile-portrait .touch-btn-primary {
+  width: 62px;
+  height: 62px;
+}
+
+body.device-mobile-portrait .toast-line {
+  top: calc(max(10px, env(safe-area-inset-top)) + 56px);
+  font-size: 12px;
+  max-width: calc(100vw - 28px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+body.device-mobile-portrait #minimap-card {
+  right: auto;
+  bottom: auto;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.96);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 48;
+  align-items: center;
+  gap: 10px;
+  border-radius: 20px;
+  padding: 12px 14px 12px;
+  background: rgba(16, 20, 26, 0.88);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+body.device-mobile-portrait #minimap-card.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+body.device-mobile-portrait #minimap {
+  width: min(84vw, 320px);
+  height: calc(min(84vw, 320px) * 0.69);
+}
+
+body.device-mobile-portrait .emote-bar {
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 162px);
+  padding: 5px;
+  gap: 2px;
+  border-radius: 22px;
+}
+
+body.device-mobile-portrait .emote-btn {
+  flex-direction: column;
+  height: auto;
+  min-width: 50px;
+  padding: 7px 8px;
+  gap: 3px;
+  border-radius: 16px;
+  font-size: 11px;
+  line-height: 1.15;
+}
+
+body.device-mobile-portrait .soccer-hud {
+  bottom: calc(max(24px, env(safe-area-inset-bottom)) + 164px);
+  padding: 5px 6px 5px 12px;
+  gap: 4px;
+}
+
+body.device-mobile-portrait .soccer-btn {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 12.5px;
+}
+
+body.device-mobile-portrait .soccer-key {
+  display: none;
+}
+
+body.device-mobile-portrait .welcome-stage {
+  text-align: center;
+  padding-bottom: 6px;
+}
+
+body.device-mobile-portrait .welcome-title {
+  font-size: 34px;
+}
+
+body.device-mobile-portrait .welcome-desc {
+  font-size: 14px;
+  margin-bottom: 22px;
+}
+
+body.device-mobile-portrait .cta-primary {
+  width: 100%;
+  max-width: 280px;
+  height: 48px;
+  font-size: 15px;
 }
 
 @media (prefers-reduced-motion: reduce) {

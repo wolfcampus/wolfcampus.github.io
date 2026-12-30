@@ -122,22 +122,33 @@ figcaption{color:#536975;font-size:13px;margin-top:14px}
 .details{grid-template-columns:1fr 1fr;align-items:start;border-top:1px solid var(--line);padding-block:clamp(46px,5.5vw,84px);gap:9%}
 .details h2{margin:0;font-size:clamp(25px,2.1vw,34px)}
 .details p.status{font-size:16px;color:#50636e;margin:10px 0 0;padding:0}
-footer.wrap{display:flex;flex-direction:column;align-items:stretch;border-top:1px solid var(--line);padding:30px 0 40px;gap:18px;font-size:14px}
-.footer-row{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
-footer .brand{font-size:18px;gap:7px}
-footer .brand svg{width:28px}
-footer .back-top{margin-left:auto}
-.footer-credits{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;padding-top:16px;border-top:1px solid rgba(19,47,64,.08);font-size:13px;color:#556a75}
-.credits-label{font-weight:600;color:var(--ink);letter-spacing:.06em;margin-right:4px}
-.footer-credits a{display:inline-flex;align-items:center;color:var(--ink);border-bottom:1px solid rgba(19,47,64,.22);padding-bottom:1px}
-.footer-credits a:hover{color:var(--accent);border-bottom-color:var(--accent)}
-.credits-sep{color:#9aa8b0}
-.credits-text{color:#556a75}
+footer.wrap{display:flex;flex-direction:column;align-items:stretch;border-top:1px solid var(--line);padding:42px 0 46px;gap:32px;font-size:15px}
+.footer-credits{display:flex;flex-direction:column;gap:16px}
+.credits-label{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;color:var(--accent);letter-spacing:.12em}
+.credits-label:before{content:"";width:22px;height:1px;background:currentColor}
+.credits-list{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px}
+.credit-item{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#fff;border:1px solid rgba(19,47,64,.10);color:var(--ink);font-size:16px;font-weight:500;line-height:1.2;transition:border-color .22s,background .22s,transform .22s,color .22s}
+a.credit-item:hover{border-color:rgba(163,75,43,.45);background:#fcfbf8;color:var(--accent);transform:translateY(-1px)}
+.credit-icon{display:block;flex:none;object-fit:contain}
+.credit-sms3d{width:24px;height:24px}
+.credit-bili{width:24px;height:24px}
+.credit-xhs{width:54px;height:21px}
+.credit-avatar{display:block;flex:none;width:30px;height:30px;margin:-3px 0;border-radius:50%;object-fit:cover;border:1px solid rgba(19,47,64,.12)}
+.credit-name{letter-spacing:.01em}
+.credit-sub{font-size:14px;color:#627782;font-weight:400;margin-left:2px}
+a.credit-item:hover .credit-sub{color:var(--accent)}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px;border-top:1px solid var(--line)}
+footer .brand{display:inline-flex;align-items:center;gap:9px;font-size:20px;line-height:1}
+footer .brand svg{width:30px;height:28px;flex:none}
+footer .brand .project-logo{display:inline-flex;align-items:center;width:116px;margin-left:10px;padding-left:18px;border-left:1px solid #bbc4c6}
+footer .brand .project-logo img{transform:translateY(-1px)}
+footer .back-top{margin-left:auto;font-size:15px;color:#495b64}
+footer .back-top:hover{color:var(--accent)}
 
 .narrow{display:none}
 .project-logo img{display:block;width:100%;height:auto}
-footer .project-logo{width:132px;padding-left:22px;border-left:1px solid #bbc4c6}
-header .project-logo{width:126px;margin-left:9px;padding-left:20px;border-left:1px solid #ffffff75}
+header .project-logo{display:inline-flex;align-items:center;width:126px;margin-left:9px;padding-left:20px;border-left:1px solid #ffffff75}
+header .project-logo img{transform:translateY(-1px)}
 .menu-roam{display:none}
 
 @media(max-width:1060px){
@@ -196,11 +207,17 @@ h1{font-size:18.6vw;letter-spacing:.02em;margin:17px 0 12px}
 .lb-bar{margin-bottom:44px}
 .details h2{font-size:22px}
 .details p.status{font-size:14px}
-footer.wrap{gap:14px;font-size:12px}
-.footer-row{column-gap:12px;row-gap:14px}
-footer .brand{font-size:16px}
-footer .project-logo{width:95px;padding-left:12px}
-.footer-credits{font-size:12px;gap:6px 10px}
+footer.wrap{padding:32px 0 36px;gap:24px;font-size:14px}
+.credits-list{gap:10px 12px}
+.credit-item{padding:9px 14px;gap:8px;font-size:15px}
+.credit-xhs{width:48px;height:19px}
+.credit-avatar{width:28px;height:28px;margin:-2px 0}
+.credit-sub{font-size:13px}
+.footer-row{padding-top:20px;column-gap:12px;row-gap:14px}
+footer .brand{font-size:17px;gap:7px}
+footer .brand svg{width:26px;height:24px}
+footer .brand .project-logo{width:96px;margin-left:6px;padding-left:12px}
+footer .back-top{font-size:13px}
 }
 @media(max-width:490px){
 .visit{display:none}
