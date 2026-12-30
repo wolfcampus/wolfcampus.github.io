@@ -8,7 +8,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#0f1722" />
   <title>数字香山 · 3D 校园漫游</title>
-  <link rel="stylesheet" href="./style.css?v=20261229a" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 38' fill='none' stroke='%23132f40' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 2v4M3 16 21 6l18 10H3Zm4 4h28M9 20v13m8-13v13m8-13v13m8-13v13M4 34h34'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./style.css?v=20261230a" />
 </head>
 <body>
   <div id="app">
@@ -42,8 +43,6 @@
             <span id="stat-alt">0.0m</span>
             <span class="t-sep">/</span>
             <span id="stat-heading">西</span>
-            <span class="t-sep">/</span>
-            <span id="stat-eggs">彩蛋 0/6</span>
           </div>
         </div>
       </div>
@@ -146,6 +145,27 @@
     <!-- 极轻无框提示文案 -->
     <div id="toast" class="toast-line hidden" role="status" aria-live="polite"></div>
 
+    <!-- 操场踢足球极简胶囊条（仅在 400m 操场范围内显现） -->
+    <div id="soccer-hud" class="hud-layer soccer-hud hidden" role="region" aria-label="操场踢足球控制">
+      <div class="soccer-score-pill">
+        <span class="soccer-dot" aria-hidden="true"></span>
+        <span>进球</span>
+        <span id="soccer-score" class="mono">0</span>
+      </div>
+      <span class="soccer-sep" aria-hidden="true"></span>
+      <button id="btn-soccer-kick" class="soccer-btn soccer-btn-primary" type="button" title="平快抽射 (E)">
+        <span>踢球</span>
+        <kbd class="soccer-key">E</kbd>
+      </button>
+      <button id="btn-soccer-lob" class="soccer-btn" type="button" title="高弧线挑射 (Shift+E)">
+        <span>挑射</span>
+      </button>
+      <button id="btn-soccer-reset" class="soccer-btn" type="button" title="重置足球 (R)">
+        <span>重置球</span>
+        <kbd class="soccer-key">R</kbd>
+      </button>
+    </div>
+
     <!-- 全屏电影感沉浸启幕层（无弹窗卡片，直接铺于实时航拍之上） -->
     <div id="overlay" class="overlay">
       <div class="overlay-blur" aria-hidden="true"></div>
@@ -153,7 +173,7 @@
       <div class="welcome-stage">
         <a class="welcome-badge" href="/" style="text-decoration:none;color:inherit;display:inline-block;padding:10px">← 返回数字香山首页</a>
         <h1 class="welcome-title">北师大香山中学</h1>
-        <p class="welcome-desc">自由漫游校园，发现隐藏彩蛋与疯狂水世界。</p>
+        <p class="welcome-desc">自由漫步或低空飞行，在线探索北师大香山中学三维校园。</p>
 
         <div id="load-block" class="load-block">
           <div class="load-row">
@@ -183,6 +203,7 @@
           <span><b>Shift</b> 奔跑</span>
           <span><b>F</b> 漫步 / 飞行</span>
           <span><b>C</b> 切换角色</span>
+          <span><b>E</b> 踢球</span>
           <span><b>H</b> 纯净视角</span>
         </div>
 
@@ -196,6 +217,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.bundle.js?v=20261229a"></script>
+  <script type="module" src="./app.bundle.js?v=20261230a"></script>
 </body>
 </html>

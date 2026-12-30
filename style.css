@@ -488,6 +488,124 @@ body.pointer-locked #crosshair {
 }
 
 /* ============================================================================
+   Soccer Capsule Bar (Appears Only Inside 400m Stadium)
+   ============================================================================ */
+.soccer-hud {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(16px, env(safe-area-inset-bottom)) + 54px);
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 5px 4px 12px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  z-index: 32;
+  white-space: nowrap;
+  transition: opacity 0.28s var(--ease-out), transform 0.28s var(--ease-out);
+}
+
+.soccer-hud.hidden {
+  transform: translateX(-50%) translateY(8px);
+}
+
+.soccer-score-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-right: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+.soccer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+#soccer-score {
+  color: var(--ink);
+  font-weight: 650;
+  font-size: 12.5px;
+  min-width: 12px;
+  text-align: center;
+}
+
+.soccer-sep {
+  width: 1px;
+  height: 16px;
+  background: var(--hairline);
+  margin: 0 2px;
+}
+
+.soccer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  background: rgba(255, 255, 255, 0.06);
+  transition: background-color 0.18s var(--ease-out), color 0.18s var(--ease-out), transform 0.15s var(--ease-out);
+}
+
+.soccer-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.soccer-btn:active {
+  transform: scale(0.96);
+}
+
+.soccer-btn-primary {
+  background: var(--surface-active);
+  color: #111318;
+  font-weight: 600;
+}
+
+.soccer-btn-primary:hover {
+  background: #ffffff;
+  color: #111318;
+}
+
+.soccer-key {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 5px;
+  color: rgba(255, 255, 255, 0.62);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.soccer-btn-primary .soccer-key {
+  color: rgba(17, 19, 24, 0.65);
+  background: rgba(17, 19, 24, 0.10);
+}
+
+@keyframes soccer-score-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.38); }
+  100% { transform: scale(1); }
+}
+
+.soccer-score-pop {
+  animation: soccer-score-pop 0.42s var(--ease-out);
+}
+
+/* ============================================================================
    Mobile Featherweight Hairline Touch Controls (Zero Bulky Solid Circles)
    ============================================================================ */
 .mobile-only,
@@ -1029,6 +1147,22 @@ body.touch-ui #touch-controls {
     font-size: 12px;
   }
 
+  .soccer-hud {
+    bottom: calc(max(22px, env(safe-area-inset-bottom)) + 158px);
+    padding: 4px 5px 4px 10px;
+    gap: 3px;
+  }
+
+  .soccer-btn {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 12px;
+  }
+
+  .soccer-key {
+    display: none;
+  }
+
   .welcome-desc {
     font-size: 13.5px;
     margin-bottom: 20px;
@@ -1036,15 +1170,16 @@ body.touch-ui #touch-controls {
 }
 
 @media (max-width: 380px) {
-  #telemetry > span:nth-child(3),
   #telemetry > span:nth-child(4),
-  #telemetry > span:nth-child(5),
-  #telemetry > span:nth-child(6) {
+  #telemetry > span:nth-child(5) {
     display: none;
   }
 }
 
 @media (max-height: 460px) and (pointer: coarse) {
+  .soccer-hud {
+    bottom: max(12px, env(safe-area-inset-bottom));
+  }
   .joystick-zone {
     width: 112px;
     height: 112px;

@@ -1,6 +1,6 @@
 {
   "name": "WolfCampus · 北师大香山中学",
-  "exportedAt": "2026-12-29 18:58:56",
+  "exportedAt": "2026-12-30 18:33:29",
   "skies": {
     "day": {
       "file": "./assets/sky_day.jpg",
@@ -22,11 +22,11 @@
     }
   },
   "stats": {
-    "sourceTris": 17492202,
-    "finalTris": 1752662,
-    "collidableTris": 837962,
-    "drawBatches": 262,
-    "glbSizeMB": 14.53
+    "sourceTris": 18112370,
+    "finalTris": 2394950,
+    "collidableTris": 1001302,
+    "drawBatches": 303,
+    "glbSizeMB": 18.14
   },
   "boundsBlender": {
     "min": [
@@ -109,19 +109,10 @@
       "kind": "building"
     },
     {
-      "id": "water_shop",
-      "label": "疯狂水世界",
-      "x": 42,
-      "y": 38,
-      "w": 12,
-      "h": 8,
-      "kind": "shop"
-    },
-    {
       "id": "liyun1",
       "label": "励耘楼①",
-      "x": 122,
-      "y": 60,
+      "x": 107,
+      "y": 65.2,
       "w": 86,
       "h": 64,
       "kind": "building"
@@ -129,7 +120,7 @@
     {
       "id": "liyun2",
       "label": "励耘楼②",
-      "x": 122,
+      "x": 107,
       "y": -68,
       "w": 86,
       "h": 64,
@@ -138,7 +129,7 @@
     {
       "id": "art",
       "label": "金声艺术中心",
-      "x": 22,
+      "x": 20.5,
       "y": -78,
       "w": 44,
       "h": 54,
@@ -224,8 +215,24 @@
       "mode": "walk"
     },
     {
-      "id": "classroom",
+      "id": "library",
       "key": "3",
+      "name": "图书馆",
+      "pos": [
+        42.0,
+        1.5,
+        9.8
+      ],
+      "lookAt": [
+        42.0,
+        7.5,
+        2.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "classroom",
+      "key": "4",
       "name": "教室",
       "pos": [
         94.1,
@@ -240,24 +247,40 @@
       "mode": "walk"
     },
     {
-      "id": "gym_3f",
-      "key": "4",
-      "name": "体育馆",
+      "id": "badminton",
+      "key": "5",
+      "name": "羽毛球馆",
       "pos": [
         -20.0,
         11.4,
         4.0
       ],
       "lookAt": [
-        -56.0,
-        12.2,
+        -36.0,
+        11.6,
+        4.0
+      ],
+      "mode": "walk"
+    },
+    {
+      "id": "basketball",
+      "key": "6",
+      "name": "篮球馆",
+      "pos": [
+        -52.0,
+        11.4,
+        4.0
+      ],
+      "lookAt": [
+        -40.0,
+        12.0,
         4.0
       ],
       "mode": "walk"
     },
     {
       "id": "auditorium",
-      "key": "5",
+      "key": "7",
       "name": "礼堂",
       "pos": [
         22.0,
@@ -273,7 +296,7 @@
     },
     {
       "id": "skybridge",
-      "key": "6",
+      "key": "8",
       "name": "二层连廊",
       "pos": [
         3.0,
@@ -289,49 +312,17 @@
     },
     {
       "id": "stadium",
-      "key": "7",
+      "key": "9",
       "name": "操场",
       "pos": [
-        -116.0,
-        2.2,
-        -14.0
-      ],
-      "lookAt": [
-        -185.0,
-        8.0,
-        -14.0
-      ],
-      "mode": "walk"
-    },
-    {
-      "id": "north_gate",
-      "key": "8",
-      "name": "北门",
-      "pos": [
-        40.0,
-        2.2,
-        -96.0
-      ],
-      "lookAt": [
-        40.0,
-        5.5,
-        -116.0
-      ],
-      "mode": "walk"
-    },
-    {
-      "id": "water_world",
-      "key": "9",
-      "name": "疯狂水世界",
-      "pos": [
-        42.0,
+        -118.0,
         2.0,
-        -27.5
+        -14.0
       ],
       "lookAt": [
-        42.0,
-        2.4,
-        -38.0
+        -146.0,
+        1.5,
+        -14.0
       ],
       "mode": "walk"
     },
