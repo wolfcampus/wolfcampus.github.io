@@ -9,7 +9,7 @@
   <meta name="theme-color" content="#0f1722" />
   <title>数字香山 · 3D 校园漫游</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 38' fill='none' stroke='%23132f40' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 2v4M3 16 21 6l18 10H3Zm4 4h28M9 20v13m8-13v13m8-13v13m8-13v13M4 34h34'/%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./style.css?v=20261230d" />
+  <link rel="stylesheet" href="./style.css?v=20270102b" />
 </head>
 <body>
   <div id="app">
@@ -204,6 +204,17 @@
     <!-- 极轻无框提示文案 -->
     <div id="toast" class="toast-line hidden" role="status" aria-live="polite"></div>
 
+    <!-- 脚本 NPC 指令胶囊条（点选校园里的脚本角色，或靠近按 T 键唤起） -->
+    <div id="bot-bar" class="hud-layer bot-bar hidden" role="toolbar" aria-label="脚本角色指令">
+      <div class="bot-head">
+        <span id="bot-name" class="bot-name">小奶</span>
+        <span class="bot-badge">脚本</span>
+        <button id="bot-close" class="bot-close" type="button" aria-label="关闭指令栏">✕</button>
+      </div>
+      <div id="bot-cmds" class="bot-cmds"></div>
+      <div id="bot-guide-menu" class="bot-guide-menu hidden"></div>
+    </div>
+
     <!-- 极简交互表情胶囊条（按 G 或点击顶栏表情按钮展开） -->
     <div id="emote-bar" class="hud-layer emote-bar hidden" role="toolbar" aria-label="发送表情">
       <button class="emote-btn" type="button" data-emote-label="招手" aria-label="招手">
@@ -305,6 +316,6 @@
     </div>
   </div>
 
-  <script type="module" src="./app.bundle.js?v=20261231a"></script>
+  <script type="module" src="./app.bundle.js?v=20270102b"></script>
 </body>
 </html>
